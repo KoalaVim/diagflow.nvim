@@ -199,9 +199,7 @@ function M.init(config)
                 end
                 lines_added = lines_added + 1
                 if config.placement == 'inline' then
-                    -- output message lines starting from the last one
-                    local last_line = math.min(config.max_height, #message_lines)
-                    local text = message_lines[last_line - idx + 1]
+                    local text = message_lines[idx]
                     local spacing = string.rep(" ", config.inline_padding_left)
                     vim.api.nvim_buf_set_extmark(bufnr, ns, diag.lnum, diag.col, {
                         virt_text_pos = 'eol',
